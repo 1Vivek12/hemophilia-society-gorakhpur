@@ -1,0 +1,6 @@
+{
+  "name": "Hemophilia Society Gorakhpur",
+  "description": "Official Web Platform & CMS for Hemophilia Society Gorakhpur Chapter - 7 Years of Lifesaving Impact, Awareness, Medical Network, and Direct Donations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
