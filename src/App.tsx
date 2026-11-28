@@ -20,12 +20,28 @@ import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
 
+const getInitialPage = (): string => {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  if (path === '/admin') return 'admin';
+  return 'home';
+};
+
 export default function App() {
   const [data, setData] = useState<NGOData>(initialNGOData);
-  const [currentPage, setCurrentPage] = useState<string>('home');
+  const [currentPage, setCurrentPage] = useState<string>(getInitialPage);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [donateModalOpen, setDonateModalOpen] = useState<boolean>(false);
   const [initialDonationAmount, setInitialDonationAmount] = useState<number>(3000);
+
+  // Sync browser back/forward navigation for /admin route
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      setCurrentPage(path === '/admin' ? 'admin' : 'home');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Load latest NGO data from API/server
   useEffect(() => {
@@ -47,6 +63,11 @@ export default function App() {
   // Handle page navigation + scroll to top
   const handleNavigate = (page: string) => {
     setCurrentPage(page);
+    if (page === 'admin' && window.location.pathname !== '/admin') {
+      window.history.pushState({}, '', '/admin');
+    } else if (page !== 'admin' && window.location.pathname === '/admin') {
+      window.history.pushState({}, '', '/');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -107,7 +128,6 @@ export default function App() {
           <DoctorsPage
             doctors={data.doctors}
             onOpenDonate={() => handleOpenDonateModal(3000)}
-            onOpenAdmin={() => handleNavigate('admin')}
           />
         )}
 

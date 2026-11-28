@@ -83,7 +83,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
-                
+
                 <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-rose-700 text-[10px] font-black px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-rose-600" />
                   <span>350+ Purvanchal Warriors</span>

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  ShieldAlert, 
-  CheckCircle2, 
-  XCircle, 
-  Heart, 
-  PhoneCall, 
-  Calculator, 
-  ChevronDown, 
-  ChevronUp 
+import {
+  ShieldAlert,
+  CheckCircle2,
+  XCircle,
+  Heart,
+  PhoneCall,
+  Calculator,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 
 interface AwarenessPageProps {
@@ -269,22 +269,20 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
                   <button
                     type="button"
                     onClick={() => setHemophiliaType('A')}
-                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
-                      hemophiliaType === 'A'
+                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all active:scale-95 ${hemophiliaType === 'A'
                         ? 'bg-rose-600 text-white border-rose-600 shadow-xs font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
+                      }`}
                   >
                     Hemophilia A (Factor VIII)
                   </button>
                   <button
                     type="button"
                     onClick={() => setHemophiliaType('B')}
-                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
-                      hemophiliaType === 'B'
+                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all active:scale-95 ${hemophiliaType === 'B'
                         ? 'bg-blue-600 text-white border-blue-600 shadow-xs font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
+                      }`}
                   >
                     Hemophilia B (Factor IX)
                   </button>
@@ -313,11 +311,10 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
                   <button
                     type="button"
                     onClick={() => setBleedSeverity('mild')}
-                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
-                      bleedSeverity === 'mild'
+                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${bleedSeverity === 'mild'
                         ? 'bg-slate-900 text-white border-slate-900 font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
-                    }`}
+                      }`}
                   >
                     <div>Mild</div>
                     <div className="text-[10px] opacity-75">Target 30%</div>
@@ -325,11 +322,10 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
                   <button
                     type="button"
                     onClick={() => setBleedSeverity('moderate')}
-                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
-                      bleedSeverity === 'moderate'
+                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${bleedSeverity === 'moderate'
                         ? 'bg-rose-600 text-white border-rose-600 font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
-                    }`}
+                      }`}
                   >
                     <div>Joint / Muscle</div>
                     <div className="text-[10px] opacity-75">Target 50%</div>
@@ -337,11 +333,10 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
                   <button
                     type="button"
                     onClick={() => setBleedSeverity('major')}
-                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
-                      bleedSeverity === 'major'
+                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${bleedSeverity === 'major'
                         ? 'bg-red-700 text-white border-red-700 font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
-                    }`}
+                      }`}
                   >
                     <div>Severe / Surgery</div>
                     <div className="text-[10px] opacity-75">Target 80%</div>

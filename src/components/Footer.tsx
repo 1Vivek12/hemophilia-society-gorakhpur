@@ -135,13 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ contact, about, onNavigate, onOp
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('admin')} 
-                  className="text-rose-400 hover:text-rose-300 transition-colors flex items-center gap-1.5 py-0.5 font-bold"
-                >
-                  <ArrowRight className="w-3 h-3 text-rose-400 shrink-0" />
-                  <span>CMS Admin</span>
-                </button>
+
               </li>
             </ul>
           </div>

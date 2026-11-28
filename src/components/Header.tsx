@@ -115,18 +115,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenD
 
           {/* Actions: Donate CTA + Admin Link (Desktop) */}
           <div className="hidden sm:flex items-center gap-2.5">
-            <button
-              onClick={() => handleNav('admin')}
-              title="Admin CMS Login"
-              className={`p-2 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                currentPage === 'admin'
-                  ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                  : 'text-slate-600 border-slate-200/80 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Admin CMS</span>
-            </button>
+
 
             <button
               onClick={onOpenDonate}
@@ -225,13 +214,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenD
 
             {/* Bottom Actions inside drawer */}
             <div className="pt-4 mt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
-              <button
-                onClick={() => handleNav('admin')}
-                className="w-full flex items-center justify-center gap-2 px-3 py-3 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 active:bg-slate-100"
-              >
-                <Lock className="w-3.5 h-3.5 text-slate-500" />
-                <span>CMS Admin</span>
-              </button>
+
 
               <button
                 onClick={() => {
