@@ -60,7 +60,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-rose-500 selection:text-white font-sans antialiased pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-rose-500 selection:text-white font-sans antialiased pb-24 md:pb-0">
       {/* 1. 24x7 Emergency Helplines Top Banner (Hide on admin) */}
       {currentPage !== 'admin' && (
         <EmergencyBanner

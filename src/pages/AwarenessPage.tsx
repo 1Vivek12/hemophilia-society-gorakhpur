@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
 import { 
   ShieldAlert, 
-  AlertTriangle, 
   CheckCircle2, 
   XCircle, 
-  HelpCircle, 
   Heart, 
   PhoneCall, 
-  Activity, 
   Calculator, 
-  Sparkles,
-  Info,
-  ChevronDown,
-  ChevronUp
+  ChevronDown, 
+  ChevronUp 
 } from 'lucide-react';
 
 interface AwarenessPageProps {
@@ -29,9 +24,6 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
   // Myths vs Facts State
   const [expandedMyth, setExpandedMyth] = useState<number | null>(0);
 
-  // Factor Calculation logic
-  // Factor VIII (Hemophilia A): Dose (IU) = Weight (kg) * Desired Rise (%) * 0.5
-  // Factor IX (Hemophilia B): Dose (IU) = Weight (kg) * Desired Rise (%) * 1.0 (or 1.2)
   const weightNum = parseFloat(patientWeight) || 0;
   const desiredRise = bleedSeverity === 'mild' ? 30 : bleedSeverity === 'moderate' ? 50 : 80;
   const calculatedDose =
@@ -63,67 +55,67 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="bg-slate-50 min-h-screen py-8 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-14">
         {/* Header Hero */}
         <div className="text-center max-w-3xl mx-auto">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-rose-600 bg-rose-100/70 px-3.5 py-1 rounded-full border border-rose-200">
+          <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-rose-600 bg-rose-100/80 px-3.5 py-1.5 rounded-full border border-rose-200">
             Medical Awareness & Guidelines
           </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight mt-2">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight mt-2.5 leading-tight">
             Understanding Hemophilia: Care, Symptoms & First-Aid
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-xl mx-auto font-normal">
             Essential clinical guidelines for patients, parents, teachers, and healthcare workers in Eastern Uttar Pradesh.
           </p>
         </div>
 
         {/* 1. What is Hemophilia: A vs B */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <div className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200/90 shadow-xs">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-black text-lg">
+              <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-black text-base shadow-xs shrink-0">
                 F-VIII
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-black text-slate-900">Hemophilia A (Classic)</h3>
+                <h3 className="font-display text-lg sm:text-xl font-black text-slate-900">Hemophilia A (Classic)</h3>
                 <span className="text-xs font-bold text-rose-600">Deficiency of Clotting Factor VIII (80-85% of cases)</span>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
               Hemophilia A is the most prevalent bleeding disorder. Due to a deficiency of Factor VIII, the secondary hemostasis coagulation cascade fails, leading to prolonged bleeding into large synovial joints and soft tissues.
             </p>
-            <div className="mt-4 p-3 bg-rose-50 rounded-xl text-xs text-rose-900 border border-rose-100">
+            <div className="mt-4 p-3 bg-rose-50 rounded-2xl text-xs text-rose-900 border border-rose-100">
               <strong>Standard Treatment:</strong> Recombinant or Plasma-Derived Factor VIII Concentrates (AHF).
             </div>
           </div>
 
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+          <div className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200/90 shadow-xs">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-lg">
+              <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-base shadow-xs shrink-0">
                 F-IX
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-black text-slate-900">Hemophilia B (Christmas Disease)</h3>
+                <h3 className="font-display text-lg sm:text-xl font-black text-slate-900">Hemophilia B (Christmas Disease)</h3>
                 <span className="text-xs font-bold text-blue-600">Deficiency of Clotting Factor IX (15-20% of cases)</span>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
               Hemophilia B is caused by insufficient Factor IX coagulant activity. Clinically identical to Hemophilia A in symptoms, but requires specific Factor IX replacement therapy (Factor VIII will NOT treat Hemophilia B).
             </p>
-            <div className="mt-4 p-3 bg-blue-50 rounded-xl text-xs text-blue-900 border border-blue-100">
+            <div className="mt-4 p-3 bg-blue-50 rounded-2xl text-xs text-blue-900 border border-blue-100">
               <strong>Standard Treatment:</strong> Highly Purified Factor IX Concentrates.
             </div>
           </div>
         </div>
 
         {/* 2. Emergency First-Aid: R.I.C.E. Protocol */}
-        <div className="bg-gradient-to-r from-rose-900 via-slate-900 to-rose-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800">
-          <div className="max-w-3xl mb-8">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-rose-400 bg-rose-950/80 px-3 py-1 rounded-full border border-rose-800">
+        <div className="bg-gradient-to-br from-rose-950 via-slate-900 to-rose-900 text-white rounded-3xl p-5 sm:p-10 shadow-2xl border border-slate-800">
+          <div className="max-w-3xl mb-6 sm:mb-8">
+            <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-rose-400 bg-rose-950/80 px-3.5 py-1.5 rounded-full border border-rose-800">
               Gold Standard First-Aid
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-2">
+            <h2 className="font-display text-2xl sm:text-3xl font-black text-white tracking-tight mt-2.5">
               The R.I.C.E. Bleed Protocol (Before & During Factor Infusion)
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
@@ -131,58 +123,58 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
-              <span className="w-10 h-10 rounded-xl bg-rose-600 text-white font-black text-lg flex items-center justify-center mb-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-700">
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-600 text-white font-black text-base sm:text-lg flex items-center justify-center mb-2.5">
                 R
               </span>
-              <h4 className="text-base font-extrabold text-white">REST</h4>
-              <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Immediately immobilize the limb. Stop walking or moving the affected knee/elbow to avoid worsening the intra-articular bleed.
+              <h4 className="font-display text-sm sm:text-base font-black text-white">REST</h4>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed font-normal">
+                Immediately immobilize the limb. Stop walking or moving the affected joint.
               </p>
             </div>
 
-            <div className="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
-              <span className="w-10 h-10 rounded-xl bg-sky-600 text-white font-black text-lg flex items-center justify-center mb-3">
+            <div className="bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-700">
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-600 text-white font-black text-base sm:text-lg flex items-center justify-center mb-2.5">
                 I
               </span>
-              <h4 className="text-base font-extrabold text-white">ICE</h4>
-              <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Apply a wrapped ice pack or cold compress for 15-20 minutes. Constricts capillaries and relieves acute throbbing pain. (Never direct ice on bare skin).
+              <h4 className="font-display text-sm sm:text-base font-black text-white">ICE</h4>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed font-normal">
+                Apply a wrapped cold compress for 15-20 min. (Never apply direct ice on bare skin).
               </p>
             </div>
 
-            <div className="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
-              <span className="w-10 h-10 rounded-xl bg-amber-600 text-white font-black text-lg flex items-center justify-center mb-3">
+            <div className="bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-700">
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-600 text-white font-black text-base sm:text-lg flex items-center justify-center mb-2.5">
                 C
               </span>
-              <h4 className="text-base font-extrabold text-white">COMPRESSION</h4>
-              <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Apply an elastic crepe bandage gently around the joint to provide support and limit internal fluid accumulation. Do not wrap too tight.
+              <h4 className="font-display text-sm sm:text-base font-black text-white">COMPRESS</h4>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed font-normal">
+                Apply elastic crepe bandage gently for support. Do not wrap too tight.
               </p>
             </div>
 
-            <div className="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
-              <span className="w-10 h-10 rounded-xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center mb-3">
+            <div className="bg-slate-800/80 p-4 sm:p-5 rounded-2xl border border-slate-700">
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 text-white font-black text-base sm:text-lg flex items-center justify-center mb-2.5">
                 E
               </span>
-              <h4 className="text-base font-extrabold text-white">ELEVATION</h4>
-              <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Prop up the bleeding limb on a pillow above the level of the heart to decrease hydrostatic pressure and slow venous bleeding.
+              <h4 className="font-display text-sm sm:text-base font-black text-white">ELEVATE</h4>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed font-normal">
+                Prop up the limb on a pillow above heart level to decrease pressure.
               </p>
             </div>
           </div>
 
-          <div className="mt-8 p-4 bg-rose-950/60 rounded-2xl border border-rose-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <ShieldAlert className="w-6 h-6 text-rose-400 shrink-0" />
+          <div className="mt-6 sm:mt-8 p-3.5 sm:p-4 bg-rose-950/60 rounded-2xl border border-rose-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-start gap-3">
+              <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
               <p className="text-xs text-rose-200">
                 <strong>Crucial Note:</strong> R.I.C.E. is supportive. The ONLY definitive treatment to stop bleeding is <strong>Intravenous Clotting Factor Concentrate (AHF)</strong>. Call our helpline immediately.
               </p>
             </div>
             <a
               href={`tel:${emergencyNumber.replace(/[^0-9+]/g, '')}`}
-              className="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl whitespace-nowrap transition-colors flex items-center gap-1.5"
+              className="bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs font-black py-2.5 px-4 rounded-xl whitespace-nowrap transition-all flex items-center justify-center gap-1.5 active:scale-95 shrink-0"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>Call Helpline</span>
@@ -191,14 +183,14 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
         </div>
 
         {/* 3. Do's and Don'ts for Hemophilia Families */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {/* DO's */}
-          <div className="bg-emerald-50/70 border border-emerald-200 rounded-3xl p-6 sm:p-8">
+          <div className="bg-emerald-50/80 border border-emerald-200 rounded-3xl p-5 sm:p-8">
             <div className="flex items-center gap-2.5 text-emerald-800 mb-4">
-              <CheckCircle2 className="w-6 h-6 text-emerald-600" />
-              <h3 className="text-lg sm:text-xl font-black">CRITICAL DO's</h3>
+              <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+              <h3 className="font-display text-lg sm:text-xl font-black">CRITICAL DO's</h3>
             </div>
-            <ul className="space-y-3 text-xs sm:text-sm text-emerald-950">
+            <ul className="space-y-3 text-xs sm:text-sm text-emerald-950 font-normal">
               <li className="flex items-start gap-2">
                 <span className="text-emerald-600 font-bold">✓</span>
                 <span><strong>Infuse Factor Immediately:</strong> At the first sign of a "bleed aura" (tingling or warmth in a joint), infuse factor without waiting for visible swelling.</span>
@@ -219,12 +211,12 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
           </div>
 
           {/* DON'Ts */}
-          <div className="bg-rose-50/70 border border-rose-200 rounded-3xl p-6 sm:p-8">
+          <div className="bg-rose-50/80 border border-rose-200 rounded-3xl p-5 sm:p-8">
             <div className="flex items-center gap-2.5 text-rose-800 mb-4">
-              <XCircle className="w-6 h-6 text-rose-600" />
-              <h3 className="text-lg sm:text-xl font-black">DANGEROUS DON'Ts</h3>
+              <XCircle className="w-6 h-6 text-rose-600 shrink-0" />
+              <h3 className="font-display text-lg sm:text-xl font-black">DANGEROUS DON'Ts</h3>
             </div>
-            <ul className="space-y-3 text-xs sm:text-sm text-rose-950">
+            <ul className="space-y-3 text-xs sm:text-sm text-rose-950 font-normal">
               <li className="flex items-start gap-2">
                 <span className="text-rose-600 font-bold">✕</span>
                 <span><strong>NO Intramuscular (IM) Injections:</strong> Never allow gluteal or arm IM injections for vaccines or antibiotics. Always demand Subcutaneous or IV under factor cover!</span>
@@ -246,40 +238,40 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
         </div>
 
         {/* 4. Interactive Factor Requirement Estimator */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-md">
+        <div className="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200/90 shadow-md">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 mb-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 mb-1">
                 <Calculator className="w-4 h-4" />
                 <span>Clinical Dosage Guidance Tool</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+              <h3 className="font-display text-xl sm:text-2xl font-black text-slate-900">
                 Clotting Factor Dose Estimator (AHF Units)
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 font-normal">
                 Formula grounded in World Federation of Hemophilia (WFH) guidelines for acute bleed management.
               </p>
             </div>
 
-            <div className="text-xs text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-200 max-w-sm">
+            <div className="text-xs text-amber-800 bg-amber-50 p-3 rounded-2xl border border-amber-200 max-w-sm">
               ℹ️ For educational estimation only. Always confirm exact vial dosing with your treating hematologist at Buddha Hospital Gorakhpur.
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center mt-6">
             {/* Input Controls */}
             <div className="lg:col-span-7 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label className="block text-xs font-black text-slate-700 uppercase mb-1.5">
                   Hemophilia Diagnosis Type
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setHemophiliaType('A')}
-                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all ${
+                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
                       hemophiliaType === 'A'
-                        ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                        ? 'bg-rose-600 text-white border-rose-600 shadow-xs font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -288,9 +280,9 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
                   <button
                     type="button"
                     onClick={() => setHemophiliaType('B')}
-                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all ${
+                    className={`py-2.5 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
                       hemophiliaType === 'B'
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -300,7 +292,7 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label className="block text-xs font-black text-slate-700 uppercase mb-1.5">
                   Patient Body Weight (kg)
                 </label>
                 <input
@@ -314,28 +306,28 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label className="block text-xs font-black text-slate-700 uppercase mb-1.5">
                   Bleed Severity & Target Level
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
                     onClick={() => setBleedSeverity('mild')}
-                    className={`py-2 px-2 text-xs font-bold rounded-xl border transition-all ${
+                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
                       bleedSeverity === 'mild'
-                        ? 'bg-slate-900 text-white border-slate-900'
+                        ? 'bg-slate-900 text-white border-slate-900 font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
                     }`}
                   >
-                    <div>Early / Mild</div>
+                    <div>Mild</div>
                     <div className="text-[10px] opacity-75">Target 30%</div>
                   </button>
                   <button
                     type="button"
                     onClick={() => setBleedSeverity('moderate')}
-                    className={`py-2 px-2 text-xs font-bold rounded-xl border transition-all ${
+                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
                       bleedSeverity === 'moderate'
-                        ? 'bg-rose-600 text-white border-rose-600'
+                        ? 'bg-rose-600 text-white border-rose-600 font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
                     }`}
                   >
@@ -345,9 +337,9 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
                   <button
                     type="button"
                     onClick={() => setBleedSeverity('major')}
-                    className={`py-2 px-2 text-xs font-bold rounded-xl border transition-all ${
+                    className={`py-2 px-1 sm:px-2 text-xs font-bold rounded-xl border transition-all active:scale-95 ${
                       bleedSeverity === 'major'
-                        ? 'bg-red-700 text-white border-red-700'
+                        ? 'bg-red-700 text-white border-red-700 font-black'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
                     }`}
                   >
@@ -359,19 +351,19 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
             </div>
 
             {/* Calculated Output Result Card */}
-            <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 text-white p-6 rounded-3xl border border-slate-800 text-center shadow-lg">
-              <span className="text-[11px] font-bold text-rose-400 uppercase tracking-widest block">
+            <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 text-white p-5 sm:p-7 rounded-3xl border border-slate-800 text-center shadow-xl">
+              <span className="text-[11px] font-black text-rose-400 uppercase tracking-widest block">
                 Estimated Factor Requirement
               </span>
 
-              <div className="my-4">
-                <span className="text-4xl sm:text-5xl font-black text-white tracking-tight">
+              <div className="my-3 sm:my-4">
+                <span className="font-display text-4xl sm:text-5xl font-black text-white tracking-tight">
                   {calculatedDose}
                 </span>
-                <span className="text-sm font-bold text-rose-400 ml-1.5">IU (Units)</span>
+                <span className="text-sm font-black text-rose-400 ml-1.5">IU (Units)</span>
               </div>
 
-              <div className="p-3 bg-white/10 rounded-2xl text-xs text-slate-300 space-y-1 text-left">
+              <div className="p-3 bg-white/10 rounded-2xl text-xs text-slate-300 space-y-1 text-left font-normal">
                 <p><strong>Factor Type:</strong> {hemophiliaType === 'A' ? 'Factor VIII Concentrate' : 'Factor IX Concentrate'}</p>
                 <p><strong>Vial Equivalent:</strong> Approx. {Math.ceil(calculatedDose / 500)} vials of 500 IU or {Math.ceil(calculatedDose / 1000)} vials of 1000 IU</p>
                 <p><strong>Desired Rise:</strong> {desiredRise}% plasma activity</p>
@@ -379,7 +371,7 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
 
               <button
                 onClick={onOpenDonate}
-                className="mt-4 w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2"
+                className="mt-4 w-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md shadow-rose-600/30 transition-all flex items-center justify-center gap-2 active:scale-95"
               >
                 <Heart className="w-4 h-4 fill-white" />
                 <span>Sponsor This Dose (₹{(calculatedDose * 3).toLocaleString('en-IN')})</span>
@@ -389,12 +381,12 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
         </div>
 
         {/* 5. Myths vs Facts Interactive Section */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-md">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
+        <div className="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200/90 shadow-md">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+            <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-rose-600 bg-rose-50 px-3.5 py-1.5 rounded-full border border-rose-200/80">
               Debunking Stigma
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-2">
+            <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-2.5">
               Common Myths vs. Medical Facts
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -408,29 +400,29 @@ export const AwarenessPage: React.FC<AwarenessPageProps> = ({ onOpenDonate, emer
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-slate-200 overflow-hidden transition-all"
+                  className="rounded-2xl border border-slate-200/90 overflow-hidden transition-all"
                 >
                   <button
                     onClick={() => setExpandedMyth(isOpen ? null : idx)}
-                    className="w-full p-4 text-left font-extrabold text-sm sm:text-base text-slate-900 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-3 transition-colors"
+                    className="w-full p-3.5 sm:p-4 text-left font-black text-xs sm:text-sm text-slate-900 bg-slate-50/80 hover:bg-slate-100 flex items-center justify-between gap-3 transition-colors active:scale-99"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md font-bold uppercase">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="text-[10px] sm:text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md font-black uppercase shrink-0">
                         Myth
                       </span>
-                      <span>{item.myth}</span>
+                      <span className="truncate">{item.myth}</span>
                     </div>
                     {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-slate-500 shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-slate-500 shrink-0" />
+                      <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
                     )}
                   </button>
 
                   {isOpen && (
-                    <div className="p-4 sm:p-5 bg-white border-t border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2 animate-in fade-in duration-150">
-                      <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <div className="p-4 sm:p-5 bg-white border-t border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2 animate-in fade-in duration-150 font-normal">
+                      <div className="flex items-center gap-2 text-emerald-700 font-black text-xs uppercase tracking-wider">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>Medical Fact:</span>
                       </div>
                       <p>{item.fact}</p>

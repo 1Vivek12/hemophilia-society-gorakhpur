@@ -5,8 +5,6 @@ import {
   Play, 
   X, 
   Calendar, 
-  Sparkles, 
-  Tag, 
   Maximize2 
 } from 'lucide-react';
 import { GalleryItem } from '../types';
@@ -38,7 +36,6 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
     return matchesTab && matchesCategory;
   });
 
-  // Convert youtube watch URL to embed URL if needed
   const getEmbedUrl = (url: string) => {
     if (url.includes('youtube.com/watch?v=')) {
       const videoId = url.split('v=')[1]?.split('&')[0];
@@ -52,61 +49,61 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="bg-slate-50 min-h-screen py-8 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         {/* Header Hero */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 border border-rose-200 text-rose-900 text-xs font-bold mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/90 border border-rose-200 text-rose-900 text-xs font-black mb-3">
             <ImageIcon className="w-4 h-4 text-rose-600" />
             <span>Documenting 7 Years of Smiles & Care</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Photos & Video Archive
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+          <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed max-w-2xl mx-auto font-normal">
             Visual glimpses of our monthly factor distribution camps, physiotherapy sessions, World Hemophilia Day rallies, and patient courage across Gorakhpur.
           </p>
         </div>
 
         {/* Tab Selector & Category Bar */}
-        <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+        <div className="bg-white p-3.5 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-3 sm:space-y-4">
           <div className="flex items-center justify-center">
-            <div className="bg-slate-100 p-1 rounded-2xl flex items-center gap-1">
+            <div className="bg-slate-100 p-1 rounded-2xl flex items-center gap-1 w-full sm:w-auto">
               <button
                 onClick={() => setActiveTab('photo')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${
+                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all active:scale-95 ${
                   activeTab === 'photo'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <ImageIcon className="w-4 h-4" />
+                <ImageIcon className="w-4 h-4 text-rose-600" />
                 <span>Photos ({gallery.filter((g) => g.type === 'photo').length})</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('video')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${
+                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all active:scale-95 ${
                   activeTab === 'video'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Video className="w-4 h-4" />
+                <Video className="w-4 h-4 text-rose-600" />
                 <span>Videos ({gallery.filter((g) => g.type === 'video').length})</span>
               </button>
             </div>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex items-center justify-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          {/* Category Filter Pills (Smooth swipe on mobile) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar -mx-2 px-2 sm:justify-center">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`text-xs font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all border ${
+                className={`text-xs font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all border active:scale-95 ${
                   selectedCategory === cat
-                    ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-xs font-black'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
                 }`}
               >
@@ -124,7 +121,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
             <p className="text-xs text-slate-400 mt-1">Upload new photos and videos via the Admin Panel.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {filteredItems.map((item) => (
               <div
                 key={item.id}
@@ -132,7 +129,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
                   if (item.type === 'photo') setActivePhotoModal(item);
                   else setActiveVideoModal(item);
                 }}
-                className="group cursor-pointer bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-rose-300 transition-all duration-300 flex flex-col justify-between"
+                className="group cursor-pointer bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-rose-300 transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="relative aspect-4/3 overflow-hidden bg-slate-100">
                   <img
@@ -147,7 +144,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
 
                   {/* Category Tag */}
                   <div className="absolute top-3 left-3">
-                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-900/80 text-white backdrop-blur-xs uppercase tracking-wider">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-slate-900/80 text-white backdrop-blur-md uppercase tracking-wider">
                       {item.category}
                     </span>
                   </div>
@@ -155,7 +152,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
                   {/* Play icon overlay for video */}
                   {item.type === 'video' && (
                     <div className="absolute inset-0 bg-slate-950/30 flex items-center justify-center group-hover:bg-slate-950/40 transition-colors">
-                      <div className="w-14 h-14 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <div className="w-14 h-14 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                         <Play className="w-6 h-6 fill-white ml-0.5" />
                       </div>
                     </div>
@@ -164,22 +161,22 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
                   {/* Zoom hint for photos */}
                   {item.type === 'photo' && (
                     <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <div className="p-2 rounded-lg bg-slate-900/80 text-white">
+                      <div className="p-2 rounded-xl bg-slate-900/80 text-white">
                         <Maximize2 className="w-4 h-4" />
                       </div>
                     </div>
                   )}
                 </div>
 
-                <div className="p-5 space-y-2">
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 font-semibold">
+                <div className="p-4 sm:p-5 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[11px] text-slate-400 font-bold">
                     <Calendar className="w-3.5 h-3.5 text-rose-500" />
                     <span>{item.date}</span>
                   </div>
-                  <h3 className="font-extrabold text-slate-900 text-sm sm:text-base leading-snug group-hover:text-rose-700 transition-colors">
+                  <h3 className="font-display font-black text-slate-900 text-sm sm:text-base leading-snug group-hover:text-rose-700 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>
@@ -190,32 +187,33 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
 
         {/* Photo Lightbox Modal */}
         {activePhotoModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-200">
             <div className="relative max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
               <button
                 onClick={() => setActivePhotoModal(null)}
                 className="absolute top-4 right-4 z-10 p-2 bg-slate-800/80 hover:bg-slate-700 text-white rounded-full transition-colors"
+                aria-label="Close photo"
               >
                 <X className="w-6 h-6" />
               </button>
 
-              <div className="max-h-[70vh] flex items-center justify-center bg-black">
+              <div className="max-h-[65vh] sm:max-h-[70vh] flex items-center justify-center bg-black">
                 <img
                   src={activePhotoModal.url}
                   alt={activePhotoModal.title}
-                  className="max-h-[70vh] w-auto object-contain mx-auto"
+                  className="max-h-[65vh] sm:max-h-[70vh] w-auto object-contain mx-auto"
                 />
               </div>
 
-              <div className="p-5 bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-4 sm:p-6 bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
-                  <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider block">
                     {activePhotoModal.category} • {activePhotoModal.date}
                   </span>
-                  <h3 className="text-lg font-black text-white mt-0.5">
+                  <h3 className="font-display text-base sm:text-lg font-black text-white mt-0.5">
                     {activePhotoModal.title}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1 max-w-2xl">
+                  <p className="text-xs text-slate-400 mt-1 max-w-2xl font-normal">
                     {activePhotoModal.description}
                   </p>
                 </div>
@@ -225,7 +223,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
                     setActivePhotoModal(null);
                     onOpenDonate();
                   }}
-                  className="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0"
+                  className="bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white font-black text-xs px-5 py-2.5 rounded-xl shrink-0 active:scale-95"
                 >
                   Sponsor a Factor Dose
                 </button>
@@ -236,11 +234,12 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
 
         {/* Video Player Modal */}
         {activeVideoModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-200">
             <div className="relative max-w-3xl w-full bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
               <button
                 onClick={() => setActiveVideoModal(null)}
                 className="absolute top-4 right-4 z-10 p-2 bg-slate-800/80 hover:bg-slate-700 text-white rounded-full transition-colors"
+                aria-label="Close video"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -255,14 +254,14 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ gallery, onOpenDonate 
                 ></iframe>
               </div>
 
-              <div className="p-5 bg-slate-900 text-white">
-                <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">
+              <div className="p-4 sm:p-5 bg-slate-900 text-white">
+                <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider block">
                   {activeVideoModal.category} • {activeVideoModal.date}
                 </span>
-                <h3 className="text-lg font-black text-white mt-0.5">
+                <h3 className="font-display text-base sm:text-lg font-black text-white mt-0.5">
                   {activeVideoModal.title}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-400 mt-1 font-normal">
                   {activeVideoModal.description}
                 </p>
               </div>
